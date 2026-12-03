@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+    <%- include('./partials/navbar.ejs') %>
+    
+
+    <!-- <div class="d-flex gap-2 flex-wrap">
+            <% for( let i = 0; i < students.length; i++ ) { %>
+      
+
+            <div class="card" style="width: 18rem;">
+                <div class="card-body">
+                    <h5 class="card-title"><%= students[i].fullname %></h5>
+                    <h6 class="card-subtitle mb-2 text-body-secondary"><%= students[i].age %></h6>
+                    <p class="card-text"><%= students[i].height %> with <%= students[i].complexion %> complexion</p>
+                    <div class="flex gap-2">
+                        <form action="/deleteStudent/<%= i %>" method="post">
+                         <button class="btn btn-dark">Delete</button>
+                       </form>
+                        <button class="btn btn-dark">Edit</button>
+                    </div>
+                </div>
+            </div>
+
+
+            <% } %>
+    </div> -->
+
+
+        <div class="d-flex gap-2 flex-wrap">
+            <% students.forEach((student, index) => { %>
+             <div class="card" style="width: 18rem;">
+                <div class="card-body">
+                    <h5 class="card-title"><%= student.fullname %></h5>
+                    <h6 class="card-subtitle mb-2 text-body-secondary"><%= student.age %></h6>
+                    <p class="card-text"><%= student.height %> with <%= student.complexion %> complexion</p>
+                    <div class="flex gap-2">
+                       <form action="/deleteStudent/<%= index %>" method="post">
+                         <button class="btn btn-dark">Delete</button>
+                       </form>
+                       <form action="/editStudent/<%= index %>" method="get">
+                         <button class="btn btn-dark">Edit</button>
+                       </form>
+
+                       <form action="" method="get"></form>
+                    </div>
+                </div>
+            </div>
+            <% }) %>
+        </div>
+
+        
+
+     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>
